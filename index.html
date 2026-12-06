@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tech Day – Topics Roadmap</title>
+<style>
+:root{
+  --bg:#fbf8ff;--surface:#fff;--text:#1d1a2b;--muted:#625d78;--line:#e4def5;
+  --c1:#00a88f;--c2:#6c47ff;--c3:#ff4f8b;--c4:#ff9f1c;--c5:#2d7dff;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#12101c;--surface:#1c1930;--text:#f1eefc;--muted:#a9a3c4;--line:#322d52;--c1:#2ed3b7;--c2:#9b82ff;--c3:#ff7aa8;--c4:#ffb84d;--c5:#6fa8ff;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#12101c;--surface:#1c1930;--text:#f1eefc;--muted:#a9a3c4;--line:#322d52;--c1:#2ed3b7;--c2:#9b82ff;--c3:#ff7aa8;--c4:#ffb84d;--c5:#6fa8ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Poppins","Segoe UI",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+.hero{text-align:center;padding:46px 0 20px}
+.tag{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:.85rem;color:var(--muted)}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:16px 0 10px;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--c2),var(--c3),var(--c4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:620px;margin:0 auto;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px;font-size:.88rem}
+.meta div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.note{margin:26px 0 8px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c2);border-radius:16px;padding:16px 20px}
+.note b{display:block;margin-bottom:4px}
+.note p{margin:0;color:var(--muted);font-size:.95rem}
+.bar{display:flex;align-items:center;gap:10px;margin:22px 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bar i{flex:1;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4))}
+.path{position:relative;margin-top:18px;padding-left:34px}
+.path::before{content:"";position:absolute;left:14px;top:10px;bottom:10px;width:4px;border-radius:4px;background:linear-gradient(var(--c1),var(--c2),var(--c3),var(--c4),var(--c5))}
+.stage{position:relative;margin-bottom:26px;--col:var(--c1)}
+.stage::before{content:attr(data-n);position:absolute;left:-34px;top:0;width:32px;height:32px;border-radius:50%;background:var(--col);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem;box-shadow:0 0 0 5px var(--bg)}
+.stage h2{margin:2px 0 2px;font-size:1.3rem}
+.lvl{font-size:.82rem;color:var(--col);font-weight:700;margin-bottom:10px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.t{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--col);border-radius:14px;padding:12px 14px}
+.t b{display:block;font-size:.98rem}
+.t span{font-size:.84rem;color:var(--muted)}
+.s2{--col:var(--c2)}.s3{--col:var(--c3)}.s4{--col:var(--c4)}.s5{--col:var(--c5)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.who div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.9rem;color:var(--muted)}
+.who b{color:var(--text);display:block}
+.req{margin:26px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.req h2{margin:0 0 4px;font-size:1.3rem}
+.req>p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.rc{border:1px solid var(--line);border-radius:14px;padding:14px;border-top:4px solid var(--c2)}
+.rc:nth-child(2){border-top-color:var(--c1)}.rc:nth-child(3){border-top-color:var(--c3)}.rc:nth-child(4){border-top-color:var(--c4)}.rc:nth-child(5){border-top-color:var(--c5)}.rc:nth-child(6){border-top-color:var(--c1)}
+.rc h3{margin:0 0 6px;font-size:1rem}
+.rc ul{margin:0;padding-left:18px;color:var(--muted);font-size:.88rem}
+.rc li{margin:3px 0}
+.must{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:1px 8px;margin-left:4px;background:var(--c3);color:#fff;vertical-align:middle}
+.opt{background:var(--c1)}
+h2.sec{text-align:center;margin:40px 0 4px;font-size:1.2rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="tag">🚀 Tech Day Session</span>
+  <h1>The <span>Tech Roadmap</span></h1>
+  <p class="sub">From how AI thinks to how the internet runs to how trust is built without a boss. Five stages, one journey.</p>
+  <div class="meta"><div>📅 Saturday, 19 December</div><div>📍 SMR Vinay Fountainhead, Miyapur</div><div>👥 10th · 12th · 1st year</div></div>
+</header>
+
+<section class="req">
+  <h2>🎒 What to bring</h2>
+  <p>Just a few simple things. No coding knowledge needed, only curiosity.</p>
+  <div class="rg">
+    <div class="rc"><h3>📱 Phone with internet</h3></div>
+    <div class="rc"><h3>💻 Laptop, if you have one</h3></div>
+    <div class="rc"><h3>🔑 A Google (Gmail) account</h3></div>
+    <div class="rc"><h3>✏️ Notebook and pen</h3></div>
+  </div>
+</section>
+
+<section class="note">
+  <b>🪜 Planned from basics to advanced</b>
+  <p>Every stage starts with ideas anyone can follow and builds up to what real engineers work with. A 10th-class student can start at the bottom of each stage, and a 1st-year student can go all the way up.</p>
+</section>
+
+<div class="bar">Basics<i></i>Advanced</div>
+
+<div class="path">
+
+<section class="stage" data-n="1">
+  <h2>How AI Really Thinks</h2><div class="lvl">Foundations</div>
+  <div class="topics">
+    <div class="t"><b>What AI actually is</b><span>Patterns, not magic</span></div>
+    <div class="t"><b>Tokens and context</b><span>How AI reads and remembers</span></div>
+    <div class="t"><b>Why AI hallucinates</b><span>And how to spot it</span></div>
+    <div class="t"><b>Prompting as a skill</b><span>Asking so AI gives its best</span></div>
+  </div>
+</section>
+
+<section class="stage s2" data-n="2">
+  <h2>AI That Works for You</h2><div class="lvl">Beyond chatting</div>
+  <div class="topics">
+    <div class="t"><b>AI that knows your notes</b><span>Custom tutors and assistants</span></div>
+    <div class="t"><b>AI agents</b><span>AI that plans and takes action</span></div>
+    <div class="t"><b>Vibe coding</b><span>Software made by describing it</span></div>
+    <div class="t"><b>How an app is made</b><span>Front end, back end and APIs</span></div>
+  </div>
+</section>
+
+<section class="stage s3" data-n="3">
+  <h2>The Cloud Behind Everything</h2><div class="lvl">Systems</div>
+  <div class="topics">
+    <div class="t"><b>Where the internet lives</b><span>Data centers, hosting, domains</span></div>
+    <div class="t"><b>Servers vs serverless</b><span>How modern apps run</span></div>
+    <div class="t"><b>Scaling and free tiers</b><span>From 10 users to 10 million</span></div>
+    <div class="t"><b>Cloud security basics</b><span>Keys, access and 2-step login</span></div>
+  </div>
+</section>
+
+<section class="stage s4" data-n="4">
+  <h2>Trust Without a Boss</h2><div class="lvl">Blockchain, advanced idea</div>
+  <div class="topics">
+    <div class="t"><b>Hashing</b><span>Digital fingerprints of data</span></div>
+    <div class="t"><b>Blocks, chains, tamper-proofing</b><span>Why history can’t be rewritten</span></div>
+    <div class="t"><b>Smart contracts</b><span>Rules that run by themselves</span></div>
+    <div class="t"><b>Real uses and crypto scams</b><span>Certificates, land records, red flags</span></div>
+  </div>
+</section>
+
+<section class="stage s5" data-n="5">
+  <h2>Using Tech Wisely</h2><div class="lvl">Future-ready</div>
+  <div class="topics">
+    <div class="t"><b>Responsible AI</b><span>Deepfakes, privacy, bias</span></div>
+    <div class="t"><b>Career roadmap</b><span>Skills and paths for each class</span></div>
+  </div>
+</section>
+
+</div>
+
+<h2 class="sec">What each class takes from it</h2>
+<div class="who">
+  <div><b>10th</b>Which fields exist and which skills to start with</div>
+  <div><b>12th</b>Course choices: CSE, AI/ML, Cloud, Data</div>
+  <div><b>1st year</b>Skills, projects and portfolio direction</div>
+</div>
+
+<footer>See you on 19 December ✨</footer>
+</div>
+</body>
+</html>

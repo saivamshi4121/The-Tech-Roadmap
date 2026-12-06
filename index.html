@@ -63,6 +63,16 @@ h2.sec{text-align:center;margin:40px 0 4px;font-size:1.2rem}
 .speaker p{margin:0 0 8px;color:var(--muted);font-size:.95rem}
 .speaker a{color:var(--c2);font-weight:600;word-break:break-all}
 footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+/* Pre-workshop poll */
+.poll{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;border-left:6px solid var(--c2)}
+.poll-copy{flex:1 1 18rem}
+.poll-copy p{margin:0;color:var(--muted);font-size:.93rem}
+.poll-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;background:#5633d9;color:#fff;font-weight:700;text-decoration:none;text-align:center}
+.poll-link:hover{background:#4626b9}
+.poll-link:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+.poll-status{display:none;color:var(--muted);font-size:.9rem}
+.poll-link[href="PASTE_GOOGLE_FORM_RESPONDER_URL_HERE"]{display:none}
+.poll-link[href="PASTE_GOOGLE_FORM_RESPONDER_URL_HERE"] + .poll-status{display:block}
 </style>
 </head>
 <body>
@@ -83,6 +93,16 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
     <div class="rc"><h3>🔑 A Google (Gmail) account</h3></div>
     <div class="rc"><h3>✏️ Notebook and pen</h3></div>
   </div>
+</section>
+
+<section class="req poll" id="workshop-poll" aria-labelledby="poll-heading">
+  <div class="poll-copy">
+    <h2 id="poll-heading">Before you join</h2>
+    <p>Tell us what you have tried, what you want to build, and what device you can bring. Your answers help us plan the hands-on activities.</p>
+  </div>
+  <!-- Replace the href below with the published Google Form responder link. -->
+  <a class="poll-link" href="https://forms.gle/paTBRRWaSrU5vLFb6">Take the 1-minute workshop poll</a>
+  <span class="poll-status">Poll link coming soon.</span>
 </section>
 
 <section class="note">
